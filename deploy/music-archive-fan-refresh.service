@@ -1,0 +1,19 @@
+[Unit]
+Description=Refresh MANICSHIM fan artists from Melon web
+After=network-online.target music-archive.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=manic
+Group=manic
+WorkingDirectory=/home/manic/www/music
+Environment=MELON_MEMBER_KEY=19792
+ExecStart=/usr/bin/python3 /home/manic/www/music/scripts/refresh_fan_archive.py
+TimeoutStartSec=10min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/manic/www/music/artifacts
+

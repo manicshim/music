@@ -1,0 +1,12 @@
+[Unit]
+Description=Hourly Melon archive refresh
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5m
+AccuracySec=1m
+Unit=music-archive-refresh.service
+
+[Install]
+WantedBy=timers.target

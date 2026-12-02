@@ -1,0 +1,12 @@
+[Unit]
+Description=Hourly MANICSHIM Melon fan refresh
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5m
+AccuracySec=1m
+Unit=music-archive-fan-refresh.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+[project]
+name = "manicshim-music-archive-audit"
+version = "0.1.0"
+description = "Read-only Melon MCP capability audit for MANICSHIM MUSIC ARCHIVE"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

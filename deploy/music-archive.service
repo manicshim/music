@@ -1,0 +1,28 @@
+[Unit]
+Description=MANICSHIM Music Archive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=manic
+Group=manic
+WorkingDirectory=/home/manic/www/music
+Environment=PYTHONUNBUFFERED=1
+Environment=MUSIC_ARCHIVE_HOST=127.0.0.1
+Environment=MUSIC_ARCHIVE_PORT=3400
+ExecStart=/usr/bin/python3 -m app.server
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

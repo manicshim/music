@@ -1,0 +1,17 @@
+{
+  "mode": "demo",
+  "as_of": "2026-11-08T00:00:00+09:00",
+  "notice": "화면 구성 검증용 데모입니다. 실제 Melon 계정 데이터가 아닙니다.",
+  "summary": {
+    "liked_songs": 1078,
+    "fan_artists": 86,
+    "playlists": 15,
+    "listening_events": null
+  },
+  "artists": [
+    {"name": "백예린", "affinity": 92, "plays": 336, "source": "screenshot-example"},
+    {"name": "데이터 수집 대기", "affinity": null, "plays": null, "source": "unavailable"}
+  ],
+  "monthly": []
+}
+

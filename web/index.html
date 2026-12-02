@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MANICSHIM MUSIC ARCHIVE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/music/">MANICSHIM <span>MUSIC ARCHIVE</span></a>
+    <span id="mode-badge" class="demo-badge">LOADING</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">MY MUSIC, MY HISTORY.</p>
+      <h1>당신의 음악이<br><em>기록</em>이 되는 곳.</h1>
+      <p id="notice" class="notice">데이터를 불러오는 중입니다.</p>
+    </section>
+    <nav class="tabs" aria-label="주요 메뉴">
+      <a class="active" href="#dashboard">Dashboard</a><a href="#artists-section">Artists</a>
+      <a href="#tracks">Tracks</a><a href="#analytics">Analytics</a><a href="#collection">Collection</a>
+    </nav>
+    <section id="dashboard" class="stats" aria-label="요약 통계"></section>
+    <section class="grid">
+      <article id="artists-section" class="panel">
+        <div class="panel-head"><div><p class="eyebrow">ARTISTS</p><h2>팬 아티스트와 좋아요</h2></div><span>팬 온도 · 좋아요 수집</span></div>
+        <div id="affinity-status" class="scope"></div>
+        <div id="artists"></div>
+      </article>
+      <article class="panel">
+        <div><p class="eyebrow">LISTENING FLOW</p><h2>월별 순위 데이터 범위</h2></div>
+        <div id="monthly-chart" class="monthly-chart"></div>
+      </article>
+    </section>
+    <section id="tracks" class="data-grid">
+      <article class="panel"><p class="eyebrow">RECENT ITEMS</p><h2>최근 들은 곡</h2><p id="recent-basis" class="scope"></p><p class="scope">숫자는 순위가 아니라 조회 시점의 최신순 위치입니다. 정확한 재생시각이 없어 청취 이벤트로 계산하지 않습니다.</p><div id="recent-tracks" class="track-scroll"></div></article>
+      <article class="panel"><p class="eyebrow">RANKING SNAPSHOTS</p><h2>많이 들은 곡 순위</h2><div class="segment"><button data-ranking="one">1개월</button><button data-ranking="three">3개월</button><button data-ranking="year">1년 파생</button></div><p id="ranking-period" class="scope"></p><p class="scope">1·3개월은 Melon 원본 순위, 1년은 월별 순위 등장·점수 기반 파생 순위입니다. 재생 횟수는 제공되지 않습니다.</p><div id="most-tracks" class="track-scroll"></div></article>
+    </section>
+    <section class="panel collection-panel"><p class="eyebrow">LIKED SONGS</p><h2>좋아요 곡 500</h2><p class="scope">좋아요 일시는 MCP가 제공하지 않습니다. Melon 반환 순서를 보존하며 표시된 날짜는 곡 발매일입니다.</p><div class="liked-tools"><input id="liked-search" type="search" placeholder="곡·아티스트·앨범 검색" aria-label="좋아요 곡 검색"><span id="liked-page-status"></span><button id="liked-prev">이전</button><button id="liked-next">다음</button></div><div id="liked-tracks"></div></section>
+    <section id="analytics" class="panel collection-panel"><p class="eyebrow">COLLECTION</p><h2>내 플레이리스트</h2><div id="playlists"></div></section>
+    <section id="collection" class="source-strip">
+      <div><p class="eyebrow">DATA SOURCE</p><strong>Melon MCP</strong></div>
+      <div><p class="eyebrow">CONNECTION</p><strong id="connection" class="waiting">확인 중</strong></div>
+      <div><p class="eyebrow">LAST SYNC</p><strong id="last-sync">확인 중</strong></div>
+      <div><p class="eyebrow">PRIVACY</p><strong>Local only</strong></div>
+    </section>
+  </main>
+  <footer>MANICSHIM MUSIC ARCHIVE · Independent personal archive</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
+

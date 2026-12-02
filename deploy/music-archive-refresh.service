@@ -1,0 +1,30 @@
+[Unit]
+Description=Refresh MANICSHIM Music Archive from Melon MCP
+After=network-online.target music-archive.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=manic
+Group=manic
+WorkingDirectory=/home/manic/www/music
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/etc/music-archive/refresh.env
+ExecStart=/usr/bin/python3 /home/manic/www/music/scripts/refresh_archive.py
+# A full playlist and artist refresh can take several minutes. Keep this above
+# the runner's 20-minute child-process timeout instead of using systemd's
+# commonly configured 90-second default start timeout.
+TimeoutStartSec=25min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/manic/www/music/artifacts
+ReadWritePaths=/home/manic/.config/manic-music
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
